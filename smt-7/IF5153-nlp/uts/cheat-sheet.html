@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IF5153 NLP Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: dense reference sheet. Three newspaper columns of small blocks on wide screens and A4;
+   one column on phones. Colour roles match the study notes. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #18202c; --muted: #5a6474; --line: #d6dce5; --soft: #eef1f5;
+  --key: #1f5fbf; --key-bg: #e8f0fc; --fx: #6b3fb8; --fx-bg: #f1ebfb; --ex: #1b7a43; --ex-bg: #e5f4eb;
+  --an: #b35909; --an-bg: #fdf0e3; --warn: #c02d2d; --warn-bg: #fceaea;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #19202a; --ink: #e5e9f0; --muted: #9ba5b4; --line: #2d3644; --soft: #222a36;
+    --key: #82b2ff; --key-bg: #172a46; --fx: #c4a8ff; --fx-bg: #2a2142; --ex: #71d49c; --ex-bg: #15301f;
+    --an: #f4a85f; --an-bg: #3a2814; --warn: #ff8d8d; --warn-bg: #3e1b1d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #19202a; --ink: #e5e9f0; --muted: #9ba5b4; --line: #2d3644; --soft: #222a36;
+  --key: #82b2ff; --key-bg: #172a46; --fx: #c4a8ff; --fx-bg: #2a2142; --ex: #71d49c; --ex-bg: #15301f;
+  --an: #f4a85f; --an-bg: #3a2814; --warn: #ff8d8d; --warn-bg: #3e1b1d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 13.5px; line-height: 1.38;
+       margin: 0; padding-inline: 16px; padding-block: 18px 40px; }
+.page { max-width: 1240px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 10px; }
+header h1 { font-family: var(--font-display); font-size: 1.5rem; margin: 0; line-height: 1.1; }
+header .sub { color: var(--muted); font-size: .85rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .78rem; margin-left: auto; }
+.legend span { white-space: nowrap; }
+
+.cs { columns: 3 320px; column-gap: 14px; }
+.blk { break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+       padding: 5px 8px 6px; margin: 0 0 10px; }
+.blk h2 { font-family: var(--font-display); font-size: .92rem; margin: 0 0 3px; display: flex; gap: 6px; align-items: baseline; }
+.blk h2 .pt { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); font-weight: 400; }
+.blk p { margin: 2px 0; }
+.blk ul { margin: 2px 0; padding-left: 14px; }
+.blk li { margin: 1px 0; }
+
+/* inline colour marks */
+.k { color: var(--key); font-weight: 700; }
+.f { font-family: var(--font-mono); font-size: .86em; color: var(--fx); background: var(--fx-bg); padding: 0 3px; border-radius: 3px; }
+.n { color: var(--ex); font-weight: 700; font-variant-numeric: tabular-nums; }
+.a { color: var(--an); }
+.w { color: var(--warn); }
+.fl { display: block; font-family: var(--font-mono); font-size: .84em; color: var(--fx); background: var(--fx-bg);
+      border-left: 3px solid var(--fx); padding: 2px 6px; margin: 3px 0; white-space: pre-wrap; border-radius: 0 3px 3px 0; }
+.wl { display: block; color: var(--warn); background: var(--warn-bg); border-left: 3px solid var(--warn); padding: 2px 6px; margin: 3px 0; border-radius: 0 3px 3px 0; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+
+table { border-collapse: collapse; width: 100%; font-size: .86em; margin: 3px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 1px 4px; text-align: left; vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; background: var(--soft); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tw { overflow-x: auto; }
+
+@page { size: A4; margin: 7mm 7mm 8mm; }
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --bg: #ffffff; --surface: #ffffff; --ink: #18202c; --muted: #545e6e; --line: #cfd6e0; --soft: #eef1f5;
+    --key: #1f5fbf; --key-bg: #e8f0fc; --fx: #6b3fb8; --fx-bg: #f1ebfb; --ex: #1b7a43; --ex-bg: #e5f4eb;
+    --an: #b35909; --an-bg: #fdf0e3; --warn: #c02d2d; --warn-bg: #fceaea; color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 7.6pt; line-height: 1.32; padding: 0; background: #fff; }
+  .page { max-width: none; }
+  header { margin-bottom: 2mm; }
+  header h1 { font-size: 12pt; }
+  .cs { columns: 3; column-gap: 2.6mm; }
+  .blk { padding: 1.1mm 1.8mm 1.3mm; margin-bottom: 1.8mm; border-radius: 3px; }
+  .blk h2 { font-size: 8.6pt; margin-bottom: .6mm; }
+  .tw { overflow: visible; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>IF5153 Advanced NLP · Cheat Sheet</h1>
+  <span class="sub">Reference for after the full notes · Part numbers (II…VI) point back to them</span>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--key)"></i>term / key idea</span>
+    <span><i class="dot" style="background:var(--fx)"></i>formula</span>
+    <span><i class="dot" style="background:var(--ex)"></i>your lab number</span>
+    <span><i class="dot" style="background:var(--an)"></i>why / when</span>
+    <span><i class="dot" style="background:var(--warn)"></i>watch out</span>
+  </div>
+</header>
+
+<div class="cs">
+
+<section class="blk"><h2>Task shapes <span class="pt">I</span></h2>
+<table>
+<tr><th>Type</th><th>In → out</th><th>e.g.</th></tr>
+<tr><td class="k">Classification</td><td>text → label</td><td>sentiment, spam, lang-ID</td></tr>
+<tr><td class="k">Comparison</td><td>2 texts → label/score</td><td>paraphrase, NLI, IR, plagiarism</td></tr>
+<tr><td class="k">Seq. labelling</td><td>n tokens → n labels</td><td>POS, NER, extractive QA</td></tr>
+<tr><td class="k">Seq2seq</td><td>text → text</td><td>MT, chatbot, summary</td></tr>
+</table>
+<p class="a">The shape fixes the output layer. ABSA = labelling (aspects) + classification (polarity).</p>
+</section>
+
+<section class="blk"><h2>Preprocessing <span class="pt">II.D</span></h2>
+<ul>
+<li><span class="k">Stem</span> (Porter, suffix rules, may be a non-word: writing→writ) vs <span class="k">lemma</span> (dictionary form, uses POS: writing→write, best→good/well) vs <span class="k">morph. analyser</span> (writ+ing).</li>
+<li><span class="k">Max matching</span>: greedy longest dictionary word; fails on "thetabledownthere" → theta bled own there.</li>
+<li>NER <b>masking before lowercasing</b> (NER needs capitals).</li>
+<li><span class="w">Stopword lists delete "not"</span> → keep negations for sentiment (incl. "dont", "wont").</li>
+<li><span class="a">Transformers: light cleaning only</span> (dedupe, encoding). Subwords absorb typos; stopwords are useful context.</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Features <span class="pt">II.E</span></h2>
+<p><span class="k">BoW</span>: one column per word, order lost (Boolean / TF / TF-IDF). <span class="k">n-grams</span> add local order but explode sparsity.</p>
+<span class="fl">tfidf(t,d) = tf(t,d) · log(N / df(t))      # df = N → weight 0
+sklearn: idf = ln((1+N)/(1+df)) + 1, then L2-normalise rows
+MI(t,l) ≈ log2[ A·N / ((A+B)(A+C)) ]
+  A: docs with l and t   B: t, not l   C: l, not t   (all DOCUMENTS)</span>
+<p class="a">MI = 0 → independent (drop); &gt;0 marks l; &lt;0 marks not-l.</p>
+<span class="wl">Fit vectorizer on train only, then transform val/test (Lab 1 fitted before the split = leakage).</span>
+</section>
+
+<section class="blk"><h2>Classifiers &amp; metrics <span class="pt">II.F–G</span></h2>
+<span class="fl">NB: ĉ = argmax_c P(c)·Π P(wᵢ|c)
+    P(w|c) = (count(w,c)+1) / (tokens(c) + |V|)
+P = TP/(TP+FP)   R = TP/(TP+FN)   F1 = 2PR/(P+R)</span>
+<ul>
+<li><span class="k">NB</span>: counts, independence; <span class="a">dislikes TF-IDF fractions</span>.</li>
+<li><span class="k">kNN</span>: no training, majority of k nearest; <span class="a">weak in 100k-dim sparse space</span>.</li>
+<li><span class="k">Linear SVM</span>: max-margin hyperplane; <span class="a">best on sparse high-dim</span>; one-vs-rest for &gt;2 classes.</li>
+<li><span class="k">Macro</span> = mean over classes (minority counts equally); <span class="k">weighted</span> = by support. Use macro when imbalanced.</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Word representations <span class="pt">III</span></h2>
+<table>
+<tr><th>Method</th><th>Counts</th><th>Vectors by</th><th>Note</th></tr>
+<tr><td class="k">LSI</td><td>word×doc</td><td>SVD</td><td>top-k latent dims</td></tr>
+<tr><td class="k">HAL</td><td>word×word, window, directional</td><td>read off R∥L</td><td>sim = same neighbours</td></tr>
+<tr><td class="k">LDA</td><td>word×doc via topics</td><td>Gibbs sampling</td><td>θ docs, φ words, K dims</td></tr>
+<tr><td class="k">GloVe</td><td>global word×word</td><td>SGD on log counts</td><td>v = w + c</td></tr>
+<tr><td class="k">Word2Vec</td><td>none</td><td>predict neighbours</td><td>CBOW / skip-gram</td></tr>
+<tr><td class="k">FastText</td><td>none</td><td>char n-grams</td><td>handles OOV/typos</td></tr>
+<tr><td class="k">BERT</td><td>none</td><td>pretrained Transformer</td><td>contextual</td></tr>
+</table>
+<span class="fl">SVD: A = U S Vᵀ;  σᵢ = √λᵢ(AᵀA);  fold-in q = Qᵀ U S⁻¹
+HAL: w(d) = W − d + 1;  L = Rᵀ;  v(w) = R[w,:] ∥ L[w,:]  (2V dims)
+LDA: P(z=k|…) ∝ (n_dk + α)(n_kw + β);  θ_d ~ Dir(α), small α → 1 topic
+GloVe: J = Σ f(Xᵢⱼ)(wᵢ·cⱼ + bᵢ + bⱼ − log Xᵢⱼ)²
+       f(x) = (x/100)^0.75, capped at 1;  X = R + L (symmetric)</span>
+<p><span class="k">CBOW</span>: context → centre. <span class="k">Skip-gram</span>: centre → each context (more pairs, better rare words). Embedding = input weight matrix V×N.</p>
+<p class="a">Static vectors: one vector per word type ("bank"). W2V put "bad" nearest "good" (same contexts).</p>
+</section>
+
+<section class="blk"><h2>CNN · RNN · LSTM <span class="pt">III.G</span></h2>
+<span class="fl">RNN:  hₜ = tanh(W xₜ + U hₜ₋₁ + b)
+LSTM: f,i,o = σ(W[hₜ₋₁,xₜ]+b), g = tanh(…)
+      cₜ = f⊙cₜ₋₁ + i⊙g      hₜ = o⊙tanh(cₜ)
+params: Dense in·out+out | Conv1D h·d·F+F
+        RNN u(d+u)+u     | LSTM 4[u(d+u)+u]</span>
+<p><span class="k">Kim CNN</span>: filter width h = learned n-gram detector → max-over-time pool → softmax. <span class="a">LSTM's additive c path stops vanishing gradients</span>; SimpleRNN unstable over 100 steps.</p>
+</section>
+
+<section class="blk"><h2>Transformer encoder <span class="pt">IV</span></h2>
+<span class="fl">Attention(Q,K,V) = softmax(QKᵀ/√d_k) V,  Q=XW_Q, K=XW_K, V=XW_V
+MultiHead = Concat(head₁…head_h) W_O
+PE(t)[2k] = sin(t/10000^(2k/d)),  PE(t)[2k+1] = cos(…)
+h = LN(x + MHA(x));   out = LN(h + FFN(h)),  FFN 768→3072→768</span>
+<ul>
+<li>√d_k keeps softmax from going one-hot (dead gradients). Rows sum to 1.</li>
+<li>Self-attn: <b>O(n²d)</b>, O(1) sequential, O(1) path. RNN: O(nd²), O(n), O(n).</li>
+<li>Example: scores 112, 96 ÷ 8 → 14, 12 → softmax 0.88 / 0.12.</li>
+</ul>
+</section>
+
+<section class="blk"><h2>BERT <span class="pt">IV.G</span></h2>
+<ul>
+<li><span class="k">MLM</span>: 15% of tokens → 80% [MASK], 10% random, 10% kept; predicted from own position. <span class="k">NSP</span>: IsNext from [CLS] (RoBERTa drops it).</li>
+<li>Input = token + segment (A/B) + position (learned, 512). [CLS] … [SEP] … [SEP].</li>
+<li>Base 12L/768/12H ≈ <b>110M</b>; Large 24L/1024/16H ≈ 340M. Data: Wiki 2.5B + Books 0.8B words.</li>
+<li>Params: emb 23.8M (30,522×768) + 12×7.09M (attn 4(d²+d)=2.36M, FFN 4.72M) + pooler 0.59M.</li>
+<li><span class="k">Fine-tune</span> (head on [CLS], all weights) vs <span class="k">feature extraction</span> (frozen, concat/mean layers → separate classifier).</li>
+<li>Load report: <span class="k">MISSING</span> = new random head (must train); <span class="k">UNEXPECTED</span> = dropped MLM/NSP heads.</li>
+<li>Variants: RoBERTa (longer, more data, no NSP, BPE), ALBERT (shared layers, factorised emb), SpanBERT (span masks), DistilBERT (distilled), XLM-R (100 langs, 250k SentencePiece).</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Subword tokenizers <span class="pt">IV.H</span></h2>
+<table>
+<tr><th></th><th>Rule</th><th>Marker</th><th>Model</th></tr>
+<tr><td class="k">WordPiece</td><td>merge by likelihood: c(ab)/(c(a)c(b))</td><td>##cont.</td><td>BERT 30,522</td></tr>
+<tr><td class="k">BPE (byte)</td><td>merge most frequent pair</td><td>Ġ = space before</td><td>RoBERTa 50,265</td></tr>
+<tr><td class="k">SentencePiece</td><td>unigram, prune least useful</td><td>▁ word start</td><td>XLM-R 250,002</td></tr>
+</table>
+<p class="a">Byte-level BPE never needs [UNK]. Bigger vocab ≠ shorter sequences (Lab 4: 18.29 / 18.96 / 19.62 tok).</p>
+</section>
+
+<section class="blk"><h2>Decoder &amp; generation <span class="pt">V.A</span></h2>
+<span class="fl">mask: e_ij = qᵢᵀkⱼ if j &lt; i else −∞   (exp(−∞)=0)
+cross-attn: k = K·h_enc, v = V·h_enc, q = Q·z_dec
+P(wᵢ) = softmax(logits);  L = −Σₜ log P(wₜ | w&lt;ₜ)</span>
+<p>Block = masked self-attn → cross-attn (enc-dec only) → FFN, each + Add&amp;Norm. Decoder reruns once per output token. Argmax = <span class="k">greedy</span>; sampling (temperature, top-k) = variety.</p>
+<p><span class="k">Encoder-only</span> (BERT, MLM): understand. <span class="k">Decoder-only</span> (GPT, next token): generate. <span class="k">Enc-dec</span> (T5, MT): transform.</p>
+</section>
+
+<section class="blk"><h2>Prompting <span class="pt">V.C</span></h2>
+<ul>
+<li>Elements: <span class="k">instruction · context · input data · output indicator</span>. Base models only continue text.</li>
+<li><span class="k">Zero-/few-shot</span>; <span class="k">in-context learning</span> = no gradient updates.</li>
+<li><span class="k">CoT</span>: write steps ("Let's think step by step"). <span class="k">Auto-CoT</span>: cluster questions → 1 zero-shot-CoT demo per cluster (~60 tok, ~5 steps).</li>
+<li><span class="k">Self-consistency</span>: sample paths, majority vote <span class="f">â = argmax_a Σ 1[aᵢ=a]</span>.</li>
+<li><span class="k">Generate-knowledge</span>: write facts first, then answer with them.</li>
+<li>Downsides: re-processed every call, weaker than FT, wording/order sensitive, random labels still work.</li>
+<li class="w">CoT can raise harmful compliance (refusal 78% → 25%).</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Fine-tuning &amp; PEFT <span class="pt">V.D–F</span></h2>
+<p>Pretrain (self-supervised, once) → fine-tune (labelled, small lr, per task). <span class="k">Instruction tuning</span> = FT on many (instruction, output) pairs → follows unseen instructions (FLAN-T5).</p>
+<table>
+<tr><th>Family</th><th>Trains</th><th>Methods</th><th>Infer cost</th></tr>
+<tr><td class="k">Additive</td><td>new modules</td><td>adapter, prefix, (IA)³, SSF</td><td>small</td></tr>
+<tr><td class="k">Selective</td><td>subset of weights</td><td>BitFit, masking</td><td>none</td></tr>
+<tr><td class="k">Reparam.</td><td>low-rank ΔW</td><td>LoRA, DyLoRA, DoRA</td><td>none (merged)</td></tr>
+</table>
+<span class="fl">Adapter(x) = W_up σ(W_down x) + x          params 2dm
+Prefix: [s₁…s_Ns, x₁…x_Nx] on K,V each layer    Ns·d·L·2
+(IA)³: l_k⊙K, l_v⊙V, l_ff⊙σ(W_down x)   SSF: y = γ⊙x + β
+Selective: θ′ = θ − η·m·∂L/∂θ,  m ∈ {0,1}
+LoRA: h = W₀x + W_up W_down x;  r(d+k) vs d·k;  W = W₀ + W_up W_down
+DoRA: W = m · V/‖V‖_c  (LoRA on direction, m trained)</span>
+<p>Sizes: adapter 512/64 = 65,536 (3.1% of FFN); LoRA d=k=512, r=8 → 8,192 (3.1%); prefix 20×512×12×2 = 245,760. DyLoRA: pick r after training. <span class="k">QLoRA</span> = 4-bit base + LoRA.</p>
+</section>
+
+<section class="blk"><h2>Sentence comparison <span class="pt">VI</span></h2>
+<span class="fl">cos(a,b) = a·b / (‖a‖‖b‖)
+InfoNCE: ℒ = −log[ e^{cos(u,v⁺)/τ} / Σᵢ e^{cos(u,vᵢ)/τ} ]
+BGE-M3: s = w₁·s_dense + w₂·s_lex + w₃·s_mul
+  s_lex = Σ_{t∈Q∩D} w_tᵠ·w_tᴰ   s_mul = Σᵢ maxⱼ cos(qᵢ, dⱼ)</span>
+<ul>
+<li>Sentence vector: [CLS] state, mean of all, or mean w/o [CLS]/[SEP]. <span class="a">Raw BERT [CLS] is weak for cosine.</span></li>
+<li><span class="k">SBERT</span>: siamese, shared weights, NLI then STS. <span class="k">SimCSE</span>: dropout twice = positive; supervised adds NLI contradiction as hard negative. <span class="k">E5</span>: web pairs + "query:/passage:" prefixes, then supervised + hard negatives. <span class="k">BGE-M3</span>: multilingual, dense+sparse+multi-vector.</li>
+<li>Architectures: <b>A</b> cross-encoder [CLS] s1 [SEP] s2 [SEP]; <b>B</b> bi-encoder + cosine threshold; <b>C</b> bi-encoder + classifier on [u, v, |u−v|].</li>
+<li><span class="k">Zero-shot NLI</span>: hypothesis "This text is {label}.", pick max P(entail).</li>
+<li class="a">Cross = accurate (token-level interaction), one pass per pair. Bi = precompute vectors, fast search. Retrieve with bi, re-rank with cross.</li>
+<li>Pair format: BERT [CLS] A [SEP] B [SEP] + segment ids; RoBERTa &lt;s&gt; A &lt;/s&gt;&lt;/s&gt; B &lt;/s&gt;, no segment ids.</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Your lab numbers</h2>
+<table>
+<tr><th>Lab</th><th>Setup (Modi tweets, 3 classes)</th><th class="r">Val</th></tr>
+<tr><td>1</td><td>NB BoW / TF-IDF</td><td class="r n">.6474 / .5718</td></tr>
+<tr><td>1</td><td>kNN k=5 BoW / TF-IDF</td><td class="r n">.4971 / .4167</td></tr>
+<tr><td>1</td><td>LinearSVC BoW / <b>TF-IDF</b></td><td class="r n">.7497 / .7542</td></tr>
+<tr><td>2</td><td>LSTM GloVe / FastText / W2V</td><td class="r n">.8301 / .8090 / .7912</td></tr>
+<tr><td>2</td><td>CNN W2V · SVD+FFNN · SimpleRNN</td><td class="r n">.7116 · .6287 · .6083</td></tr>
+<tr><td>4</td><td><b>BERT</b> / RoBERTa / XLM-R (acc)</td><td class="r n">.8668 / .8639 / .8282</td></tr>
+<tr><td>4</td><td>macro F1, same order</td><td class="r n">.8595 / .8560 / .8167</td></tr>
+<tr><td>5</td><td>Quora dup., macro F1: <b>RoBERTa</b> / BERT cross</td><td class="r n">.8774 / .8694</td></tr>
+<tr><td>5</td><td>MiniLM bi-encoder, threshold 0.78</td><td class="r n">.7790</td></tr>
+</table>
+<p class="a">Shallow → DL → transfer: .7542 → .8301 → .8668. XLM-R loses: 192M of 278M params are a 250k vocab for 100 langs (curse of multilinguality). Lab 5: bi-encoder 2× faster (1,688 vs 845 pairs/s) but −10 F1; mean cos dup .864 vs non-dup .557.</p>
+<span class="wl">Lab 2 reported epoch 20, best was .8336 (epoch 12). Keras validation_split = last 20%, unshuffled. Lab 5 threshold + checkpoint chosen on the reported val set (optimistic).</span>
+</section>
+
+<section class="blk"><h2>Slide errata</h2>
+<ul class="w">
+<li>SVD: "y = 1.2x" → <b>1.87x</b> (v₁ = 0.47, 0.88 is right).</li>
+<li>LDA: cos(D1,D3) <b>0.84</b> not 0.93; cos(D1,D2) <b>0.16</b> not 0.14.</li>
+<li>Lexical cos ITB example: 1/(√3·2) = <b>0.289</b>, not 0.1667.</li>
+<li>"K, Q from encoder; V from decoder" → <b>K, V encoder; Q decoder</b>.</li>
+<li>MI: A, B, C all count <b>documents</b>, not words.</li>
+<li>TF-IDF: idf = log(N/df), not 1/df.</li>
+<li>Self-attn I/love/NLP: weights sum to 100.1%, so z = (1.354, 1.446) vs slide 1.352, 1.444.</li>
+</ul>
+</section>
+
+<section class="blk"><h2>Which method when</h2>
+<ul>
+<li>Small data, fast baseline → <span class="k">TF-IDF + LinearSVC</span>.</li>
+<li>Order matters, no GPU budget → <span class="k">LSTM on pretrained GloVe</span>.</li>
+<li>Best accuracy on a classification task → <span class="k">fine-tune an encoder</span> (monolingual if one language).</li>
+<li>No labels → <span class="k">prompting</span> or <span class="k">zero-shot NLI</span>.</li>
+<li>Many tasks, one big model, little memory → <span class="k">LoRA / QLoRA</span>.</li>
+<li>Search over N items → <span class="k">bi-encoder</span> (+ cross-encoder re-rank).</li>
+<li>Pair judgement, accuracy first → <span class="k">cross-encoder</span>.</li>
+</ul>
+</section>
+
+</div>
+</div>
+
+</body>
+</html>

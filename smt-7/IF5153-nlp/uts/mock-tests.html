@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IF5153 Mock Tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one 760px reading column, tabs per Part on top, a sticky action bar at the bottom.
+   Colours share the study notes' roles: blue = key/action, green = correct, orange = partial,
+   red = wrong / misconception, purple = formula-type questions. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #18202c; --muted: #5a6474; --line: #d6dce5; --soft: #eef1f5;
+  --key: #1f5fbf; --key-bg: #e8f0fc; --fx: #6b3fb8; --fx-bg: #f1ebfb; --ex: #1b7a43; --ex-bg: #e5f4eb;
+  --an: #b35909; --an-bg: #fdf0e3; --warn: #c02d2d; --warn-bg: #fceaea;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #19202a; --ink: #e5e9f0; --muted: #9ba5b4; --line: #2d3644; --soft: #222a36;
+    --key: #82b2ff; --key-bg: #172a46; --fx: #c4a8ff; --fx-bg: #2a2142; --ex: #71d49c; --ex-bg: #15301f;
+    --an: #f4a85f; --an-bg: #3a2814; --warn: #ff8d8d; --warn-bg: #3e1b1d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #19202a; --ink: #e5e9f0; --muted: #9ba5b4; --line: #2d3644; --soft: #222a36;
+  --key: #82b2ff; --key-bg: #172a46; --fx: #c4a8ff; --fx-bg: #2a2142; --ex: #71d49c; --ex-bg: #15301f;
+  --an: #f4a85f; --an-bg: #3a2814; --warn: #ff8d8d; --warn-bg: #3e1b1d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+       margin: 0; padding-inline: 16px; padding-block: 20px 120px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 1.7rem; margin: 0 0 .2rem; }
+.sub { color: var(--muted); margin: 0 0 .8rem; }
+button { font: 600 .9rem var(--font-body); cursor: pointer; border-radius: 6px; padding: .45rem .9rem; border: 1px solid var(--line);
+         background: var(--surface); color: var(--ink); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+button.primary { background: var(--key); border-color: var(--key); color: var(--surface); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* status strip */
+.status { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); margin-bottom: .9rem; }
+.status .pill { display: inline-flex; align-items: center; gap: 5px; }
+.status .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.status .pill.on::before { background: var(--ex); }
+.status .pill.off::before { background: var(--an); }
+
+/* tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+.tabs button { padding: .4rem .75rem; font-size: .88rem; }
+.tabs button[aria-selected="true"] { background: var(--key-bg); border-color: var(--key); color: var(--key); }
+.tabs .pct { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); margin-left: 4px; }
+
+.intro { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
+.intro ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+/* results */
+.results { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; margin-bottom: 1rem; }
+.results h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.scoreline { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: .6rem; }
+.scoreline .big { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.scoreline .lbl { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.concepts { display: grid; gap: 4px; font-size: .88rem; }
+.crow { display: grid; grid-template-columns: minmax(0, 1fr) 140px 52px; gap: 10px; align-items: center; }
+.bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 4px; }
+.crow .v { font-family: var(--font-mono); font-size: .8rem; text-align: right; }
+.cw { margin-top: .7rem; font-size: .88rem; }
+.cw h3 { font-size: .95rem; margin: .2rem 0; color: var(--warn); }
+.cw ul { margin: .2rem 0; padding-left: 1.1rem; }
+.history { margin-top: .7rem; font-size: .85rem; color: var(--muted); }
+
+/* question cards */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; margin: .9rem 0; }
+.qhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: .35rem; font-size: .78rem; }
+.qnum { font-family: var(--font-mono); color: var(--muted); }
+.tag { padding: 1px 7px; border-radius: 10px; font-weight: 700; letter-spacing: .03em; }
+.tag.t-Explain, .tag.t-Compare { background: var(--key-bg); color: var(--key); }
+.tag.t-Formula { background: var(--fx-bg); color: var(--fx); }
+.tag.t-Predict, .tag.t-Choose { background: var(--ex-bg); color: var(--ex); }
+.tag.t-Spot { background: var(--warn-bg); color: var(--warn); }
+.tag.t-Lab { background: var(--an-bg); color: var(--an); }
+.concept { color: var(--muted); }
+.qtext { font-weight: 700; margin: .2rem 0 .6rem; }
+.opts { display: grid; gap: 6px; margin-bottom: .7rem; }
+.opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .65rem; cursor: pointer; }
+.opt input { margin-top: .3rem; accent-color: var(--key); }
+.opt:has(input:checked) { border-color: var(--key); background: var(--key-bg); }
+.opt.right, .opt.right:has(input:checked) { border-color: var(--ex); background: var(--ex-bg); }
+.opt.wrong, .opt.wrong:has(input:checked) { border-color: var(--warn); background: var(--warn-bg); }
+.opt .why { display: block; font-size: .84rem; color: var(--muted); margin-top: 2px; }
+.opt.locked { cursor: default; }
+.conf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .82rem; margin-bottom: .5rem; }
+.conf span { color: var(--muted); margin-right: 2px; }
+.conf label { border: 1px solid var(--line); border-radius: 14px; padding: 2px 10px; cursor: pointer; }
+.conf input { position: absolute; opacity: 0; pointer-events: none; }
+.conf label:has(input:checked) { border-color: var(--key); color: var(--key); background: var(--key-bg); }
+.conf label:has(input:focus-visible) { outline: 2px solid var(--key); outline-offset: 2px; }
+textarea { width: 100%; min-height: 84px; resize: vertical; font: .95rem/1.5 var(--font-body); color: var(--ink); background: var(--bg);
+           border: 1px solid var(--line); border-radius: 6px; padding: .5rem .65rem; }
+textarea[readonly] { background: var(--soft); }
+.rlabel { font-size: .82rem; color: var(--muted); margin-bottom: 3px; }
+.qstate { font-size: .8rem; color: var(--muted); margin-top: .35rem; }
+.grade { margin-top: .7rem; border-left: 4px solid var(--line); background: var(--soft); border-radius: 0 6px 6px 0; padding: .55rem .8rem; font-size: .9rem; }
+.grade.s2 { border-color: var(--ex); background: var(--ex-bg); }
+.grade.s1 { border-color: var(--an); background: var(--an-bg); }
+.grade.s0 { border-color: var(--warn); background: var(--warn-bg); }
+.grade .gh { font-family: var(--font-mono); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.grade p { margin: .25rem 0; }
+.grade ul { margin: .2rem 0; padding-left: 1.1rem; }
+.mis { color: var(--warn); }
+.keys { margin-top: .5rem; font-size: .86rem; }
+.keys b { color: var(--key); }
+.review { font-size: .82rem; margin-top: .4rem; }
+.review a { color: var(--key); }
+
+/* action bar */
+.bar-actions { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line);
+               padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.bar-actions .in { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar-actions .count { font-size: .82rem; color: var(--muted); margin-right: auto; }
+.msg { max-width: 760px; margin: 6px auto 0; font-size: .85rem; }
+.msg.err { color: var(--warn); }
+.msg.ok { color: var(--ex); }
+.copybox { width: 100%; min-height: 120px; font: .78rem var(--font-mono); margin-top: 6px; }
+.empty { color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 560px) {
+  .crow { grid-template-columns: minmax(0, 1fr) 80px 44px; }
+  .bar-actions .count { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IF5153 Mock Tests</h1>
+  <p class="sub">Questions that test understanding, not arithmetic. One test per Part of the notes, plus a mixed final.</p>
+  <div class="status"><span class="pill" id="st-claude">Checking Claude grading…</span><span class="pill" id="st-save">Checking storage…</span></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Tests"></nav>
+
+  <section class="intro">
+    <b>How it works</b>
+    <ol>
+      <li>Pick an answer, say how sure you are, and explain <i>why</i> in your own words. Several at a time is fine.</li>
+      <li><b>Submit answered</b>: multiple choice is marked instantly and your reasoning is locked, so you can't edit it after seeing the right option.</li>
+      <li><b>Grade reasoning with Claude</b>: all locked reasoning goes to Claude in <i>one</i> request (0–2 points each, with feedback). Or <b>Queue for Claude Code</b> and ask there later.</li>
+      <li>Results show your score by concept and the answers you were <i>certain</i> about but got wrong. Those are misconceptions; fix them first.</li>
+    </ol>
+  </section>
+
+  <h2 id="title" style="font-size:1.25rem;margin:1.2rem 0 .6rem"></h2>
+  <section class="results" id="results" hidden></section>
+  <div id="questions"></div>
+</div>
+
+<div class="bar-actions">
+  <div class="in">
+    <span class="count" id="count"></span>
+    <button id="btn-submit" class="primary" type="button">Submit answered</button>
+    <button id="btn-grade" type="button" hidden>Grade reasoning with Claude</button>
+    <button id="btn-queue" type="button" hidden>Queue for Claude Code</button>
+    <button id="btn-copy" type="button">Copy for Claude Code</button>
+    <button id="btn-new" type="button">Finish &amp; start over</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+// IF5153 mock tests: question bank.
+// Each question: id, part, type, concept, anchor (section id in the notes), q (question),
+// opts ([text, why-right-or-wrong] pairs) + ans (index of the right option)  -- or no opts for open questions,
+// key (the points a complete reasoning answer should contain; sent to the grader, shown after grading).
+const PARTS = {
+  1: "I · What NLP is",
+  2: "II · Shallow ML",
+  3: "III · Word vectors & DL",
+  4: "IV · Transformer & BERT",
+  5: "V · Decoders, prompting, PEFT",
+  6: "VI · Sentence comparison",
+};
+
+const QUESTIONS = [
+// ---------------- Part I ----------------
+{id:"p1-01", part:1, type:"Choose", concept:"Task types", anchor:"p1-b-the-four-task-categories",
+ q:"A named-entity tagger marks each word as Person, Location, Organisation or O. Which task category is this?",
+ opts:[["Text classification","No: classification gives the whole text one label."],
+       ["Text comparison","No: there is only one text going in."],
+       ["Sequential labelling","Yes: one label per word, so the output has as many labels as the input has words."],
+       ["Seq2seq","No: it does not write new text, it labels the words that are already there."]], ans:2,
+ key:["one label per token/word","the output length equals the input length"]},
+{id:"p1-02", part:1, type:"Explain", concept:"Task types", anchor:"p1-b-the-four-task-categories",
+ q:"Factoid question answering sounds like generating an answer. Why can it be solved as sequential labelling instead?",
+ key:["the answer already appears as a span/words inside the source text","so you only need to point at those words (label them Answer, or mark start and end)","this is the same machinery as NER / token labelling"]},
+{id:"p1-03", part:1, type:"Choose", concept:"Task types", anchor:"p1-b-the-four-task-categories",
+ q:"\"The location is great but the price is too high.\" You want a verdict for each aspect (location +, price −). What do you need?",
+ opts:[["Only text classification","No: one label for the whole review cannot say location + and price − at the same time."],
+       ["Only sequential labelling","No: labelling finds the aspect and opinion words, but you still need a verdict for each aspect."],
+       ["Labelling to find the aspects, then classification per aspect","Yes: this is aspect-based sentiment, which chains two task shapes."],
+       ["Seq2seq translation","No: nothing needs to be rewritten into new text."]], ans:2,
+ key:["labelling finds the aspect terms and opinion words","classification then gives each aspect its polarity","real tasks often chain several task shapes"]},
+{id:"p1-04", part:1, type:"Compare", concept:"CL vs NLP", anchor:"p1-a-definition-and-scope",
+ q:"Which statement best separates computational linguistics (CL) from NLP?",
+ opts:[["CL builds products, NLP studies how language works","Reversed."],
+       ["CL uses computation to understand how language works; NLP builds systems that solve practical language problems","Yes: science vs engineering."],
+       ["CL only handles speech, NLP only handles text","No: the split is about the goal, not the medium."],
+       ["They are two names for exactly the same field","No: they overlap but ask different questions."]], ans:1,
+ key:["CL: understanding language itself, computation as a scientific tool","NLP: solving practical problems such as translation or QA"]},
+{id:"p1-05", part:1, type:"Explain", concept:"History", anchor:"p1-d-a-short-history",
+ q:"NLP moved from rules → statistics → representation learning → transfer learning. What did each step take away from humans?",
+ key:["rules: experts wrote everything by hand","statistics: the model learns from labelled examples, but people still design the features","representation learning: features are learned too","transfer learning: knowledge is learned from huge unlabelled text first and reused, so less labelled data is needed"]},
+{id:"p1-06", part:1, type:"Choose", concept:"Task types", anchor:"p1-b-the-four-task-categories",
+ q:"You want to check whether two student essays are plagiarised from each other. Which shape fits?",
+ opts:[["Text classification on each essay separately","No: you need both essays at once to judge them together."],
+       ["Text comparison: two texts in, one label or score out","Yes: plagiarism is the slide's example of text comparison."],
+       ["Sequential labelling","No: you are not labelling each word."],
+       ["Seq2seq","No: you are not producing new text."]], ans:1,
+ key:["two texts go in together","the output is one label (plagiarised or not) or a similarity score"]},
+{id:"p1-07", part:1, type:"Explain", concept:"Task types", anchor:"p1-b-the-four-task-categories",
+ q:"Why should you decide the task shape before picking a model?",
+ key:["the shape decides what the model must output: one label, one label per token, or generated text","it also decides the input: one text or a pair","so it fixes the output layer / head and the data format"]},
+{id:"p1-08", part:1, type:"Choose", concept:"Benchmarks", anchor:"p1-c-benchmarks",
+ q:"What is GLUE?",
+ opts:[["A tokenizer used by BERT","No: BERT uses WordPiece."],
+       ["A bundle of language-understanding tasks used to compare models","Yes: nine classification and sentence-pair tasks; BERT's headline results are GLUE scores."],
+       ["A yearly competition with new tasks each year","That is SemEval."],
+       ["A website listing the best score per task","That is NLPProgress.com."]], ans:1,
+ key:["a shared benchmark","many understanding tasks (classification, sentence pairs)","used to compare models fairly"]},
+
+// ---------------- Part II ----------------
+{id:"p2-01", part:2, type:"Explain", concept:"Data leakage", anchor:"p2-c-the-machine-learning-pipeline",
+ q:"Why must the vectorizer (vocabulary and IDF) be fitted on the training split only? What went wrong in your Lab 1?",
+ key:["fitting on validation/test lets information from those rows leak into the features","the evaluation then becomes too optimistic","at real prediction time the model never sees future data in advance","Lab 1 fitted CountVectorizer/TfidfVectorizer before the 80/20 split"]},
+{id:"p2-02", part:2, type:"Predict", concept:"Stopwords", anchor:"p2-d-cleaning-the-text-preprocessing",
+ q:"You remove stopwords with NLTK's standard English list from \"The food is not good\". What comes out, and why does it matter for sentiment?",
+ opts:[["\"food good\": the sentence now reads as positive","Yes: \"not\" is on the list, so the negation disappears."],
+       ["\"food not good\": stopword lists never touch negation","No: NLTK's list does include not, no, nor, don't…"],
+       ["Nothing is removed","No: \"the\" and \"is\" are stopwords."],
+       ["\"The food\": adjectives are stopwords","No: adjectives are content words."]], ans:0,
+ key:["standard stopword lists contain negations","removing \"not\" flips the meaning","for sentiment you keep negation words (Labs 1–2 did this, including 'dont')"]},
+{id:"p2-03", part:2, type:"Compare", concept:"Stemming vs lemmatization", anchor:"p2-d-cleaning-the-text-preprocessing",
+ q:"Which statement about stemming and lemmatization is correct?",
+ opts:[["Stemming uses a dictionary and always returns real words","Reversed: that describes lemmatization."],
+       ["Lemmatization uses the word type and a dictionary and returns a real word; stemming chops endings by rules and may return a non-word","Yes: writing → write (lemma) vs writ (stem)."],
+       ["They always give the same result","No: e.g. architecture → architectur (stem) vs architecture (lemma)."],
+       ["Lemmatization is faster because it ignores context","No: stemming is the fast, context-free one."]], ans:1,
+ key:["stemming: rule-based suffix chopping, fast, may give non-words","lemmatization: dictionary form, uses POS, always a real word"]},
+{id:"p2-04", part:2, type:"Formula", concept:"TF-IDF", anchor:"p2-e-turning-text-into-numbers-feature-extraction",
+ q:"In TF-IDF = tf × log(N/df), when is a word's weight exactly 0, and why is that a good thing?",
+ opts:[["When the word appears in every document: log(N/N) = 0","Yes: a word found everywhere cannot tell documents apart."],
+       ["When the word appears only once in the document","No: tf = 1 still gives a positive weight."],
+       ["When the word appears in only one document","No: that gives the highest IDF."],
+       ["Never: TF-IDF is always positive","No: df = N makes it exactly 0."]], ans:0,
+ key:["df = N gives log(1) = 0","such a word has no power to tell documents apart","so ignoring it is desirable"]},
+{id:"p2-05", part:2, type:"Predict", concept:"TF-IDF", anchor:"p2-e-turning-text-into-numbers-feature-extraction",
+ q:"Word A appears 5 times in document d but is in every one of the 100 documents. Word B appears once in d and is in only 2 documents. Which has the higher TF-IDF in d?",
+ opts:[["A, because it appears more often in d","No: its IDF is log(100/100) = 0, so its weight is 0."],
+       ["B, because it is rare across the corpus","Yes: 1 × log(100/2) > 5 × 0."],
+       ["They are equal","No."],
+       ["Cannot tell without the document length","No: the formula as given does not use length."]], ans:1,
+ key:["A's IDF is 0 because it is in every document","B's rarity gives it a large IDF","frequency inside the document only matters if the word is also rare elsewhere"]},
+{id:"p2-06", part:2, type:"Formula", concept:"Mutual information", anchor:"p2-e-turning-text-into-numbers-feature-extraction",
+ q:"A word has MI(t, spam) = 0. What does that mean?",
+ opts:[["The word never appears in spam","No: that gives a negative MI, not 0."],
+       ["Seeing the word does not change how likely spam is: word and label are independent","Yes: p(t,l) = p(t)p(l) gives log2(1) = 0."],
+       ["The word is the best spam signal","No: that would be a large positive MI."],
+       ["The word appears in every document","Not necessarily: 0 means independent, not frequent."]], ans:1,
+ key:["MI compares how often the word and label occur together with what chance would predict","0 means independent, so the word carries no information about the label","such words can be dropped"]},
+{id:"p2-07", part:2, type:"Spot error", concept:"Mutual information", anchor:"p2-e-turning-text-into-numbers-feature-extraction",
+ q:"The slide defines A and B as \"number of words (t) with/without label (l)\". What is the correct reading?",
+ opts:[["A, B and C all count documents","Yes: number of documents with label l containing t, without l containing t, and with l without t."],
+       ["A, B and C all count word occurrences","No: the standard formula counts documents."],
+       ["Only C counts words","No."],
+       ["The slide is correct as written","No: it mixes words and documents."]], ans:0,
+ key:["all three are document counts","A: label l and contains t; B: not l and contains t; C: l but not t"]},
+{id:"p2-08", part:2, type:"Explain", concept:"Naive Bayes", anchor:"p2-f-classifiers",
+ q:"Why does Naive Bayes add +1 to every word count (Laplace smoothing)?",
+ key:["a word never seen with a class would get probability 0","multiplying by 0 makes the whole class score 0","so a single unseen word would veto all the other evidence","+1 keeps every probability above zero"]},
+{id:"p2-09", part:2, type:"Explain", concept:"Naive Bayes", anchor:"p2-f-classifiers",
+ q:"Why is Naive Bayes called \"naive\", and give one case where that assumption hurts.",
+ key:["it assumes words are independent of each other given the class","so probabilities can simply be multiplied","this ignores words that go together, e.g. 'free'+'claim' or 'not good' where the meaning depends on the combination"]},
+{id:"p2-10", part:2, type:"Lab", concept:"Naive Bayes", anchor:"p2-h-case-study-your-lab-1",
+ q:"In Lab 1, Naive Bayes dropped from 0.6474 (BoW) to 0.5718 (TF-IDF). What is the best explanation?",
+ opts:[["TF-IDF removed too many words","No: both used the same 97,665 columns."],
+       ["Multinomial NB is built for whole-number counts; TF-IDF's small fractions break that, and it drifted toward the biggest class","Yes: its recall for class 2 rose to 0.94 while class 0 fell to 0.20."],
+       ["TF-IDF made the data leak","No: leakage affects both feature types equally."],
+       ["NB cannot handle three classes","No: it handled them with BoW."]], ans:1,
+ key:["multinomial NB models counts","TF-IDF values are fractions it was not designed for","result: predictions skew toward the majority class"]},
+{id:"p2-11", part:2, type:"Lab", concept:"kNN", anchor:"p2-h-case-study-your-lab-1",
+ q:"Why was kNN the worst classifier in Lab 1?",
+ opts:[["k = 5 is too small for 3 classes","No: k mostly matters for ties; the real issue is the space."],
+       ["In ~98k sparse dimensions almost every tweet is roughly equally far from every other, so \"nearest\" means little","Yes: the curse of dimensionality."],
+       ["kNN cannot use TF-IDF","No: it can, it just did badly with it."],
+       ["kNN overfits because it trains too long","No: kNN has no training step."]], ans:1,
+ key:["very high-dimensional, sparse vectors","distances become similar and uninformative (curse of dimensionality)","with TF-IDF it predicted class 1 almost always"]},
+{id:"p2-12", part:2, type:"Choose", concept:"Metrics", anchor:"p2-g-measuring-how-good-a-classifier-is",
+ q:"Your three classes are imbalanced and you care that the smallest class is not ignored. Which summary number should you report?",
+ opts:[["Accuracy","No: the big classes dominate it."],
+       ["Weighted F1","No: big classes get more weight, so a weak small class is hidden."],
+       ["Macro F1","Yes: each class counts equally."],
+       ["Training loss","No: that measures fit, not per-class quality."]], ans:2,
+ key:["macro F1 averages per-class F1 equally","a weak minority class pulls it down visibly","accuracy and weighted F1 hide it"]},
+{id:"p2-13", part:2, type:"Formula", concept:"Metrics", anchor:"p2-g-measuring-how-good-a-classifier-is",
+ q:"A spam filter flags only 1 email as spam, and it really is spam. The inbox actually had 100 spam emails. What are its precision and recall like?",
+ opts:[["High precision, low recall","Yes: everything it flagged was right (1/1), but it found only 1 of 100."],
+       ["Low precision, high recall","Reversed."],
+       ["Both high","No: recall is 1%."],
+       ["Both low","No: precision is 100%."]], ans:0,
+ key:["precision = right among those flagged","recall = found among all real positives","F1 will be low because recall is low"]},
+{id:"p2-14", part:2, type:"Explain", concept:"n-grams", anchor:"p2-e-turning-text-into-numbers-feature-extraction",
+ q:"Why do n-grams help a bag-of-words model, and what do they cost?",
+ key:["they keep some local word order, e.g. 'miss out', 'not good'","this can capture phrase meaning that single words lose","but the number of columns explodes and most n-grams are rare, so the data gets sparser"]},
+
+// ---------------- Part III ----------------
+{id:"p3-01", part:3, type:"Explain", concept:"One-hot vs dense", anchor:"p3-a-from-one-score-per-word-to-one-vector-per-word",
+ q:"What is wrong with one-hot vectors if you want to capture meaning?",
+ key:["every pair of different words is equally far apart (orthogonal, cosine 0)","so 'good' and 'great' look as different as 'good' and 'terrible'","the vectors are huge and mostly zeros"]},
+{id:"p3-02", part:3, type:"Explain", concept:"Distributional hypothesis", anchor:"p3-a-from-one-score-per-word-to-one-vector-per-word",
+ q:"Explain \"you know a word by the company it keeps\" and name two methods that use it in different ways.",
+ key:["words that appear in similar contexts tend to have similar meanings","examples: LSI/LDA use which documents a word appears in; HAL/GloVe use nearby words; Word2Vec predicts neighbours"]},
+{id:"p3-03", part:3, type:"Formula", concept:"LSI / SVD", anchor:"p3-b-lsi-compressing-the-word-document-table",
+ q:"In LSI, what does keeping only the top-k singular values do, and why can that merge synonyms?",
+ key:["the biggest singular values are the strongest patterns of co-occurrence","keeping k of them compresses the word-document table into k hidden dimensions and drops weak, noisy patterns","words used in the same kinds of documents end up on the same dimensions, so synonyms come out close"]},
+{id:"p3-04", part:3, type:"Spot error", concept:"LSI / SVD", anchor:"p3-b-lsi-compressing-the-word-document-table",
+ q:"Slide 9: for λ₁ = 7.6055 it says \"we got y = 1.2x\" from (2 − λ₁)x + 3y = 0. What is right?",
+ opts:[["y = 1.2x is correct","No: (λ₁ − 2)/3 = 5.6055/3 = 1.87."],
+       ["y = 1.87x; the slide's later numbers (‖v₁‖ = 2.12, v₁ = (0.47, 0.88)) only fit 1.87","Yes."],
+       ["y = 0.53x","No: that inverts the ratio."],
+       ["y = 3x","No."]], ans:1,
+ key:["solve 3y = (λ₁ − 2)x","y = 1.87x","the normalised vector (0.47, 0.88) confirms it"]},
+{id:"p3-05", part:3, type:"Predict", concept:"HAL", anchor:"p3-c-hal-counting-which-words-sit-near-each-other",
+ q:"In the HAL example, \"ball\" and \"player\" appear together most, yet their vectors have cosine 0.11. Why?",
+ opts:[["A bug in the distance weighting","No: the numbers were rechecked by script."],
+       ["A HAL vector lists a word's neighbours, so cosine measures whether two words have the same neighbours (could swap places), not whether they co-occur","Yes."],
+       ["Cosine is the wrong measure for counts","No: cosine is fine; the point is what the vector describes."],
+       ["Because L is the transpose of R","That is true but does not explain the low similarity."]], ans:1,
+ key:["HAL vectors are rows of neighbour counts","similar vectors = similar neighbours = substitutable words","co-occurring words can have very different neighbours"]},
+{id:"p3-06", part:3, type:"Compare", concept:"HAL vs GloVe", anchor:"p3-e-glove-learning-vectors-from-co-occurrence-coun",
+ q:"HAL and GloVe both count which words appear near each other. What really differs?",
+ opts:[["HAL counts documents, GloVe counts words","No: both count word-word co-occurrence."],
+       ["HAL keeps before/after separate and uses the counts directly as vectors; GloVe uses symmetric global counts as a target and trains short dense vectors to match them","Yes."],
+       ["GloVe ignores distance; HAL uses only one window","Not the key difference."],
+       ["They are the same method with different names","No."]], ans:1,
+ key:["HAL: directional counts (R and L) read off directly → long sparse vectors","GloVe: symmetric counts X = R + L used as a training target","GloVe learns dense vectors whose dot products match log counts"]},
+{id:"p3-07", part:3, type:"Formula", concept:"LDA", anchor:"p3-d-lda-describing-documents-by-topics",
+ q:"In LDA, what happens when the Dirichlet setting α is small (e.g. 0.3)?",
+ opts:[["Each document becomes an even mix of all topics","That is large α."],
+       ["Each document is dominated by one or a few topics","Yes: samples are pushed toward the corners."],
+       ["Topics get more words","No: α controls document-topic mixes; β is the topic-word side."],
+       ["Training becomes deterministic","No."]], ans:1,
+ key:["α controls how concentrated a document's topic mix is","small α → few dominant topics per document (what LDA usually wants)","large α → even mixtures"]},
+{id:"p3-08", part:3, type:"Explain", concept:"LDA", anchor:"p3-d-lda-describing-documents-by-topics",
+ q:"In the Gibbs update P(z=k) ∝ (n_dk + α)(n_kw + β), what does each factor mean in plain words?",
+ key:["n_dk: how much this document already uses topic k","n_kw: how much topic k already uses this word across the corpus","a word is reassigned to a topic that both its document and the word itself favour","α and β keep anything from being exactly zero"]},
+{id:"p3-09", part:3, type:"Formula", concept:"GloVe", anchor:"p3-e-glove-learning-vectors-from-co-occurrence-coun",
+ q:"GloVe's weight f(x) is small for rare pairs and capped at 1 for frequent pairs. Why both?",
+ key:["rare co-occurrence counts are noisy and unreliable, so they get less say","very frequent pairs ('the' + anything) would otherwise dominate the loss","the cap at 1 (from x_max = 100) stops them taking over"]},
+{id:"p3-10", part:3, type:"Predict", concept:"GloVe", anchor:"p3-e-glove-learning-vectors-from-co-occurrence-coun",
+ q:"For the pair (ball, player), GloVe's prediction is −0.005 but the target log X is 1.386. In which direction does w(ball) move?",
+ opts:[["Away from c(player), to make the dot product smaller","No: the prediction is too small, not too big."],
+       ["Toward c(player), so their dot product grows toward 1.386","Yes: the gradient has the error's sign (negative), and we step against it."],
+       ["It does not move because f(4) is small","No: small f means a small step, not no step."],
+       ["It is reset to random values","No."]], ans:1,
+ key:["error = prediction − target is negative","stepping against the gradient increases w·c","the step is tiny because f(4) = 0.089 and the learning rate is small"]},
+{id:"p3-11", part:3, type:"Compare", concept:"Word2Vec", anchor:"p3-f-word2vec-and-fasttext",
+ q:"Which describes CBOW vs skip-gram correctly?",
+ opts:[["CBOW: middle word → each neighbour; skip-gram: neighbours → middle word","Reversed."],
+       ["CBOW: neighbours → middle word; skip-gram: middle word → each neighbour (more training pairs, better for rare words)","Yes."],
+       ["Both predict the next word only","No: that is a language model."],
+       ["CBOW uses counts, skip-gram uses SVD","No: both are small neural networks."]], ans:1,
+ key:["CBOW averages the context to predict the centre","skip-gram predicts each context word from the centre","the input weight matrix becomes the word vectors"]},
+{id:"p3-12", part:3, type:"Lab", concept:"Word2Vec", anchor:"p3-f-word2vec-and-fasttext",
+ q:"In Lab 2, Word2Vec's closest word to \"good\" was \"bad\". Why, and why is that a problem for your task?",
+ key:["opposites fit the same sentences ('a ___ decision')","Word2Vec learns only from context, so they get similar vectors","for sentiment, positive and negative words then look alike to the model"]},
+{id:"p3-13", part:3, type:"Explain", concept:"FastText", anchor:"p3-f-word2vec-and-fasttext",
+ q:"How does FastText give a vector to a misspelled word that Word2Vec never saw?",
+ key:["it builds a word's vector from its character n-grams (pieces)","a misspelling shares most pieces with the real word","so it lands near the real word; Word2Vec has no vector at all for unseen words"]},
+{id:"p3-14", part:3, type:"Explain", concept:"RNN vs LSTM", anchor:"p3-g-neural-networks-that-read-word-vectors",
+ q:"Why does an LSTM handle long sentences better than a plain RNN?",
+ key:["a plain RNN's training signal shrinks as it travels back many steps (vanishing gradient)","the LSTM has a separate cell state updated by addition","gates decide what to forget, add and output, so information can survive many steps"]},
+{id:"p3-15", part:3, type:"Explain", concept:"CNN for text", anchor:"p3-g-neural-networks-that-read-word-vectors",
+ q:"In Kim's CNN for text, what does a filter of width 3 learn, and what does max-over-time pooling keep?",
+ key:["a width-3 filter looks at 3 consecutive word vectors, so it acts like a learned trigram/phrase detector","max pooling keeps the filter's strongest match anywhere in the sentence","so position does not matter, only whether the phrase appears"]},
+{id:"p3-16", part:3, type:"Lab", concept:"Training practice", anchor:"p3-h-case-study-your-lab-2",
+ q:"Lab 2 reported 0.8301 for LSTM + GloVe, but epoch 12 had 0.8336. What is the lesson?",
+ opts:[["Train for more epochs next time","No: accuracy had already levelled off; more epochs mostly overfit."],
+       ["Keep the best epoch, e.g. early stopping with restore_best_weights","Yes: the last epoch is not necessarily the best."],
+       ["GloVe is worse than reported","No: it was the best embedding."],
+       ["The validation split was too big","Not the issue here."]], ans:1,
+ key:["validation accuracy peaks and then flattens or drops while training accuracy rises (overfitting)","save or restore the best epoch rather than the last"]},
+
+// ---------------- Part IV ----------------
+{id:"p4-01", part:4, type:"Explain", concept:"Why attention", anchor:"p4-a-why-move-away-from-rnns",
+ q:"Name the two problems of RNNs that self-attention fixes.",
+ key:["RNNs are sequential: word t waits for word t−1, so they cannot run in parallel on a GPU","information between distant words passes through every step in between and fades","in self-attention every word connects directly to every other word in one step"]},
+{id:"p4-02", part:4, type:"Explain", concept:"QKV", anchor:"p4-d-self-attention",
+ q:"In your own words, what are the query, key and value of a word for?",
+ key:["query: what this word is looking for","key: what each word offers, used to be matched against queries","value: the content a word passes on if it is attended to","query·key decides the weights; the values are what gets blended"]},
+{id:"p4-03", part:4, type:"Spot error", concept:"QKV", anchor:"p4-d-self-attention",
+ q:"\"After the softmax, attention takes the value of the word with the highest weight.\" What is wrong?",
+ opts:[["Nothing: attention is an argmax","No."],
+       ["Attention blends all the values, each weighted by its softmax weight (a weighted average)","Yes: nothing is thrown away. Picking the single highest happens only at the decoder's final word choice."],
+       ["It takes the key, not the value","No: keys are only used for scoring."],
+       ["It takes the query of the highest word","No."]], ans:1,
+ key:["output = Σ weight × value over all words","soft blend, not hard pick","a blend lets a word combine several sources and keeps training smooth (differentiable)"]},
+{id:"p4-04", part:4, type:"Formula", concept:"Scaling √d_k", anchor:"p4-d-self-attention",
+ q:"Why does attention divide the scores by √d_k?",
+ opts:[["To make the weights sum to 1","No: softmax does that."],
+       ["Dot products grow with the vector length; huge scores make softmax almost one-hot and training gets stuck","Yes: scaling keeps the scores in a trainable range."],
+       ["To save memory","No."],
+       ["To add position information","No: that is positional encoding."]], ans:1,
+ key:["longer vectors give larger dot products","large scores push softmax toward a one-hot output","then gradients become tiny; dividing by √d_k prevents that"]},
+{id:"p4-05", part:4, type:"Predict", concept:"QKV", anchor:"p4-d-self-attention",
+ q:"If every score in one row of attention were the same, what would that word's output be?",
+ opts:[["Its own value only","No: equal scores give equal weights."],
+       ["The plain average of all the words' values","Yes: softmax of equal numbers gives equal weights 1/n."],
+       ["Zero","No."],
+       ["The value of the last word","No."]], ans:1,
+ key:["equal scores → equal weights (1/n each)","the output is the simple average of all values","learning is what makes the weights uneven and meaningful"]},
+{id:"p4-06", part:4, type:"Explain", concept:"Positional encoding", anchor:"p4-c-input-from-words-to-vectors",
+ q:"Why does a Transformer need positional encoding when an RNN does not?",
+ key:["self-attention treats the input as an unordered set","without position, 'dog bites man' and 'man bites dog' look the same","an RNN reads in order, so order is built into it","positional encoding adds a unique position pattern to each word vector"]},
+{id:"p4-07", part:4, type:"Explain", concept:"Multi-head", anchor:"p4-e-multi-head-attention",
+ q:"Why use 12 attention heads instead of one big one?",
+ key:["each head has its own Q/K/V matrices, so it can learn a different kind of relation (e.g. subject–verb, pronoun–noun)","one head can only make one kind of weighted average per word","each head is smaller (64 dims), so the total cost stays about the same"]},
+{id:"p4-08", part:4, type:"Explain", concept:"Encoder layer", anchor:"p4-f-the-rest-of-an-encoder-layer",
+ q:"What are residual connections and LayerNorm for in an encoder layer?",
+ key:["residual: add the layer's input back to its output, so the layer only learns a correction","this lets information and gradients skip through many layers","LayerNorm rescales each vector to a standard range, keeping training stable"]},
+{id:"p4-09", part:4, type:"Compare", concept:"BERT vs GPT", anchor:"p4-g-bert",
+ q:"Which comparison of BERT and GPT is correct?",
+ opts:[["BERT generates text left to right; GPT reads both directions","Reversed."],
+       ["BERT is a bidirectional encoder trained by filling in hidden words, for understanding; GPT is a left-to-right decoder trained to predict the next word, for generation","Yes."],
+       ["Both are encoders with different tokenizers","No."],
+       ["BERT has no attention","No."]], ans:1,
+ key:["BERT: encoder, sees both sides, MLM, understanding tasks","GPT: decoder with causal mask, next-token prediction, generation"]},
+{id:"p4-10", part:4, type:"Explain", concept:"Pretraining", anchor:"p4-g-bert",
+ q:"Why is BERT's masked-word task called self-supervised, and why does that matter?",
+ key:["the labels (the hidden words) come from the text itself","no human labelling is needed","so it can train on billions of words (3.3B for BERT), learning language in general"]},
+{id:"p4-11", part:4, type:"Choose", concept:"Using BERT", anchor:"p4-g-bert",
+ q:"You have 140k labelled tweets and a GPU, and you want the best accuracy. Fine-tuning or feature extraction?",
+ opts:[["Feature extraction: frozen BERT plus an SVM","Cheaper, but the encoder never adapts to tweets."],
+       ["Fine-tuning: a small head on [CLS] and train all weights","Yes: with enough data and a GPU, adapting the whole encoder usually wins (Lab 4)."],
+       ["Neither: train BERT from scratch","No: far too expensive and you would lose the pretraining."],
+       ["Prompting only","No: BERT is not a text-generating model."]], ans:1,
+ key:["fine-tuning updates the encoder for the task","feature extraction keeps it frozen, cheaper but less accurate","you have enough labelled data and compute to fine-tune"]},
+{id:"p4-12", part:4, type:"Predict", concept:"Using BERT", anchor:"p4-i-case-study-your-lab-4-transfer-learning",
+ q:"When loading bert-base-uncased for classification you see \"classifier.weight | MISSING\". What does it mean?",
+ opts:[["The download failed","No: the encoder loaded fine."],
+       ["The new classification head was created with random numbers, so it must be trained","Yes: that is why you fine-tune."],
+       ["BERT cannot classify","No."],
+       ["The tokenizer is missing","No: that is a different file."]], ans:1,
+ key:["MISSING = new head, randomly initialised","UNEXPECTED = pretraining heads (MLM/NSP) that were dropped","the encoder in between is reused"]},
+{id:"p4-13", part:4, type:"Compare", concept:"Tokenizers", anchor:"p4-h-subword-tokenizers",
+ q:"Which tokenizer repeatedly joins the most frequent neighbouring pair, and marks a preceding space with Ġ?",
+ opts:[["WordPiece","No: it joins by a likelihood score and marks continuations with ##."],
+       ["Byte-level BPE (RoBERTa, GPT-2)","Yes."],
+       ["SentencePiece Unigram","No: it starts big and prunes; it marks word starts with ▁."],
+       ["NLTK word_tokenize","No: that splits whole words."]], ans:1,
+ key:["BPE merges the most frequent pair","WordPiece: likelihood score, ## continuation","SentencePiece: prunes from a big list, ▁ word start"]},
+{id:"p4-14", part:4, type:"Explain", concept:"Tokenizers", anchor:"p4-h-subword-tokenizers",
+ q:"Why does byte-level BPE never need an [UNK] (unknown) token?",
+ key:["it starts from all 256 possible bytes","any text, even unseen words or emoji, can be spelled out of bytes","character-level BPE can still meet a character it never saw"]},
+{id:"p4-15", part:4, type:"Lab", concept:"Multilingual models", anchor:"p4-i-case-study-your-lab-4-transfer-learning",
+ q:"XLM-R had the most parameters in Lab 4 but the lowest score. Why?",
+ opts:[["It was trained for fewer epochs","No: all three used the same setup."],
+       ["192M of its 278M parameters are a 250k vocabulary for ~100 languages, and its capacity is shared across them (curse of multilinguality)","Yes: on English-only tweets that capacity is wasted."],
+       ["Its tokenizer made tweets too long","No: 19.62 vs 18.29 pieces is a tiny difference."],
+       ["It does not support English","No: English is one of its languages."]], ans:1,
+ key:["much of its size is vocabulary for other languages","capacity is shared across ~100 languages","so less is devoted to English"]},
+{id:"p4-16", part:4, type:"Lab", concept:"Preprocessing for transformers", anchor:"p4-i-case-study-your-lab-4-transfer-learning",
+ q:"Why did you skip stopword removal and lemmatization in Lab 4, when you used both in Lab 1?",
+ key:["the subword tokenizer already handles rare words and spelling variants, so the vocabulary does not explode","BERT was pretrained on text with stopwords and uses them as context through attention","removing them would only throw away information"]},
+
+// ---------------- Part V ----------------
+{id:"p5-01", part:5, type:"Explain", concept:"Masking", anchor:"p5-a-the-decoder",
+ q:"Why does a decoder need a mask during training?",
+ key:["the whole target sentence is fed in at once for speed","without a mask a position could simply read the next word instead of predicting it","scores to future positions are set to −∞, so after softmax their weight is 0","this keeps parallel training while staying honest"]},
+{id:"p5-02", part:5, type:"Spot error", concept:"Cross-attention", anchor:"p5-a-the-decoder",
+ q:"The architecture slide says \"K, Q from encoder; V from decoder\". What is correct?",
+ opts:[["The slide is correct","No."],
+       ["Q from the decoder; K and V from the encoder","Yes: the CS224n slide in the same deck shows this."],
+       ["All three from the decoder","No: that is self-attention."],
+       ["Q and V from the encoder; K from the decoder","No."]], ans:1,
+ key:["the decoder asks the question (Q)","the encoder's outputs provide labels (K) and content (V)"]},
+{id:"p5-03", part:5, type:"Explain", concept:"Cross-attention", anchor:"p5-a-the-decoder",
+ q:"Intuitively, why do K and V come from the encoder in cross-attention?",
+ key:["the decoder needs to know which source words are relevant for the word it is writing now","its query asks that question","the source words act as labelled boxes: keys to be matched, values holding their content"]},
+{id:"p5-04", part:5, type:"Compare", concept:"Decoding", anchor:"p5-a-the-decoder",
+ q:"Greedy decoding vs sampling: which is correct?",
+ opts:[["Greedy picks the most likely word every step; sampling picks randomly by the probabilities, giving more variety","Yes."],
+       ["Greedy is random, sampling is deterministic","Reversed."],
+       ["Both always give the same text","No."],
+       ["Sampling skips the softmax","No."]], ans:0,
+ key:["greedy = argmax each step, safe but repetitive","sampling (temperature, top-k) = varied output","self-consistency needs sampling to get different reasoning paths"]},
+{id:"p5-05", part:5, type:"Explain", concept:"Base models", anchor:"p5-b-why-large-language-models",
+ q:"Why might a base (not instruction-tuned) model answer a question with more questions?",
+ key:["it was only trained to continue internet text","on the web a question is often followed by more questions","it was never taught to follow instructions; phrasing the prompt so the answer is the natural continuation fixes it"]},
+{id:"p5-06", part:5, type:"Explain", concept:"In-context learning", anchor:"p5-c-prompting",
+ q:"What is in-context learning, and how is it different from fine-tuning?",
+ key:["the model picks up a task from examples placed in the prompt","no weights are changed (no gradient updates)","fine-tuning changes the weights through training"]},
+{id:"p5-07", part:5, type:"Explain", concept:"Chain of thought", anchor:"p5-c-prompting",
+ q:"Why does chain-of-thought prompting help on multi-step problems?",
+ key:["the model writes intermediate steps as text","those results become part of the context","later tokens can attend to and build on them, instead of jumping straight to an answer"]},
+{id:"p5-08", part:5, type:"Explain", concept:"Self-consistency", anchor:"p5-c-prompting",
+ q:"Self-consistency samples several reasoning paths and takes a majority vote. Why does that work?",
+ key:["different paths make different mistakes","correct reasoning tends to reach the same answer repeatedly","so the most common answer is more likely right","it costs several times more generation"]},
+{id:"p5-09", part:5, type:"Choose", concept:"Prompting vs fine-tuning", anchor:"p5-d-pretraining-and-fine-tuning",
+ q:"You must label 1 million product reviews cheaply and as accurately as possible, and you have labelled data. Best choice?",
+ opts:[["A long few-shot prompt for every review","No: the prompt is processed a million times, and prompting usually scores lower."],
+       ["Fine-tune (or PEFT) a model on the labelled data","Yes: the task goes into the weights, and each prediction is cheap."],
+       ["Zero-shot prompting with chain of thought","No: slow and costly at this scale."],
+       ["Rule-based keyword list","No: far less accurate."]], ans:1,
+ key:["prompting re-processes the prompt every time","prompting is sensitive to wording and usually weaker","fine-tuning or PEFT puts the task into the weights"]},
+{id:"p5-10", part:5, type:"Explain", concept:"Fine-tuning", anchor:"p5-d-pretraining-and-fine-tuning",
+ q:"Why does fine-tuning use a small learning rate?",
+ key:["the pretrained weights already hold useful general knowledge","big updates would overwrite it (forgetting)","small steps adapt the model to the task while keeping that knowledge"]},
+{id:"p5-11", part:5, type:"Compare", concept:"PEFT families", anchor:"p5-e-peft-the-idea",
+ q:"LoRA belongs to which PEFT family, and why does it cost nothing extra at prediction time?",
+ opts:[["Additive: it adds layers that stay in the model","No: that describes adapters."],
+       ["Reparameterized: it learns a low-rank change W_up·W_down that is merged into W after training","Yes: after merging the model has the same size and speed."],
+       ["Selective: it trains a subset of existing weights","No: that is BitFit-style."],
+       ["Prompt-based: it learns soft prompts","No: that is prefix-tuning."]], ans:1,
+ key:["reparameterized family","the update is a product of two thin matrices","merged into W after training, so no extra layers remain"]},
+{id:"p5-12", part:5, type:"Explain", concept:"LoRA", anchor:"p5-f-peft-methods",
+ q:"In LoRA, what does the rank r control, and why can a small r be enough?",
+ key:["r is the width of the bottleneck between W_down and W_up","it limits how complex the weight change can be and how many numbers are trained, r(d+k)","adapting a pretrained model to one task usually needs only a simple (low-rank) change"]},
+{id:"p5-13", part:5, type:"Predict", concept:"Adapters", anchor:"p5-f-peft-methods",
+ q:"An adapter's W_up starts at all zeros. How does the model behave at the very start of training?",
+ opts:[["It outputs zeros","No: the residual still passes x through."],
+       ["Exactly like the pretrained model, because the adapter adds 0 to x","Yes: training starts from the pretrained behaviour."],
+       ["It behaves randomly","No."],
+       ["It cannot be trained","No: gradients still flow into W_up."]], ans:1,
+ key:["Adapter(x) = W_up σ(W_down x) + x","with W_up = 0 the adapter's contribution is 0","so the model starts exactly as pretrained and learns a correction"]},
+{id:"p5-14", part:5, type:"Predict", concept:"Selective PEFT", anchor:"p5-f-peft-methods",
+ q:"In selective PEFT, a weight has mask m = 0 and a very large gradient. What happens to it?",
+ opts:[["It changes a lot because the gradient is large","No: the mask multiplies the update by 0."],
+       ["Nothing: θ′ = θ − η·0·gradient = θ","Yes."],
+       ["It is deleted","No."],
+       ["Its mask flips to 1 automatically","No: the mask is chosen in advance."]], ans:1,
+ key:["θ′ = θ − η·m·∂L/∂θ","m = 0 cancels the update","only weights with m = 1 are trained"]},
+{id:"p5-15", part:5, type:"Choose", concept:"PEFT use", anchor:"p5-e-peft-the-idea",
+ q:"You need one large model to serve 20 different tasks on a single GPU with little storage. What fits best?",
+ opts:[["Full fine-tuning: 20 model copies","No: 20 full copies is the storage problem PEFT avoids."],
+       ["One frozen base model plus a small LoRA (or QLoRA) file per task","Yes."],
+       ["Retrain from scratch per task","No."],
+       ["Only prompting","Possible, but weaker and slower per call."]], ans:1,
+ key:["PEFT keeps one frozen base","each task stores a small add-on","QLoRA also stores the base in 4 bits to fit one GPU"]},
+
+// ---------------- Part VI ----------------
+{id:"p6-01", part:6, type:"Explain", concept:"Lexical vs dense", anchor:"p6-a-comparing-words-vs-comparing-meaning",
+ q:"Why does word-based cosine give a low score for \"Institut Teknologi Bandung\" vs \"Bandung Institute of Technology\"?",
+ key:["word-based vectors only reward identical words","only 'Bandung' is shared (cosine 0.289)","the meaning is the same, but translation or rewording changes the words","dense sentence embeddings place both close together"]},
+{id:"p6-02", part:6, type:"Spot error", concept:"Lexical vs dense", anchor:"p6-a-comparing-words-vs-comparing-meaning",
+ q:"Slide 2 writes the lexical cosine as \"1/(2√3) = 0.1667\". What is right?",
+ opts:[["0.1667 is correct","No: 1/(2√3) = 0.289."],
+       ["1/(√3 · 2) = 0.289, because the second sentence has 4 words (length 2)","Yes."],
+       ["1/3 = 0.333","Only if both sentences had 3 words."],
+       ["0, because the languages differ","No: 'Bandung' is shared."]], ans:1,
+ key:["dot product 1","lengths √3 and √4 = 2","1/3.46 = 0.289"]},
+{id:"p6-03", part:6, type:"Explain", concept:"Sentence embeddings", anchor:"p6-b-getting-one-vector-for-a-whole-sentence",
+ q:"Why is plain BERT's [CLS] vector a weak sentence embedding for similarity search?",
+ key:["it was trained for MLM and next-sentence prediction, not for cosine similarity","nothing made similar sentences produce nearby [CLS] vectors","mean pooling works better, and models trained for similarity (SBERT etc.) work best"]},
+{id:"p6-04", part:6, type:"Explain", concept:"SBERT", anchor:"p6-c-sbert-training-bert-for-similarity",
+ q:"SBERT uses two copies of BERT with shared weights, trained on NLI and then STS. Why this design?",
+ key:["shared weights mean both sentences are mapped into the same vector space by the same function","each sentence gets its own vector, so vectors can be stored and compared fast","NLI teaches meaning relations; STS tunes the cosine to match human similarity scores"]},
+{id:"p6-05", part:6, type:"Explain", concept:"SimCSE", anchor:"p6-d-learning-by-contrast-simcse-e5-bge-m3",
+ q:"In unsupervised SimCSE, where do the positive pairs come from if there are no labels?",
+ key:["the same sentence is passed through the encoder twice","dropout makes the two vectors slightly different","those two form a positive pair; the other sentences in the batch are negatives"]},
+{id:"p6-06", part:6, type:"Formula", concept:"Contrastive loss", anchor:"p6-d-learning-by-contrast-simcse-e5-bge-m3",
+ q:"In the contrastive loss, what happens when you lower the temperature τ?",
+ opts:[["The softmax gets flatter, so all candidates look alike","Reversed: that is raising τ."],
+       ["Score differences are magnified, so the softmax gets sharper and close wrong answers (hard negatives) are punished more","Yes."],
+       ["The loss ignores negatives","No."],
+       ["Nothing: τ only scales the final loss","No: it divides the cosines before the softmax."]], ans:1,
+ key:["cos/τ: dividing by a smaller τ stretches the differences","sharper softmax","hard negatives matter more"]},
+{id:"p6-07", part:6, type:"Explain", concept:"Hard negatives", anchor:"p6-d-learning-by-contrast-simcse-e5-bge-m3",
+ q:"Why do SimCSE (supervised) and E5 deliberately add hard negatives?",
+ key:["easy negatives are already far away, give almost zero loss and teach little","hard negatives look similar but are wrong (e.g. 'Lyon is the second largest city' for 'capital of France')","they force the model to learn fine distinctions"]},
+{id:"p6-08", part:6, type:"Compare", concept:"BGE-M3", anchor:"p6-d-learning-by-contrast-simcse-e5-bge-m3",
+ q:"Searching for an exact product code like \"XR-2041\", which BGE-M3 score helps most?",
+ opts:[["Dense score","Dense vectors capture meaning but can blur exact codes."],
+       ["Sparse (lexical) score","Yes: weighted exact term matching."],
+       ["Multi-vector score","Helps with detail but is not the exact-match specialist."],
+       ["None: BGE-M3 cannot match codes","No."]], ans:1,
+ key:["sparse score = shared terms with learned weights","exact strings match exactly","dense handles meaning and cross-lingual matching; combining them is most robust"]},
+{id:"p6-09", part:6, type:"Explain", concept:"Bi vs cross encoder", anchor:"p6-f-case-study-your-lab-5-duplicate-questions",
+ q:"Why is a cross-encoder more accurate than a bi-encoder on duplicate questions?",
+ key:["in a cross-encoder both questions go in together, so every word of one attends to every word of the other","small differences (numbers, negation, scope) are compared directly","a bi-encoder squeezes each question into one vector first and loses such details"]},
+{id:"p6-10", part:6, type:"Choose", concept:"Bi vs cross encoder", anchor:"p6-f-case-study-your-lab-5-duplicate-questions",
+ q:"A new question must be checked against 1 million stored questions quickly but accurately. Best design?",
+ opts:[["Cross-encoder on all 1M pairs","Accurate but far too slow: a full model pass per pair."],
+       ["Bi-encoder to fetch the top candidates, then a cross-encoder to re-rank them","Yes: the standard retrieve-then-re-rank combination."],
+       ["Word-based cosine only","Fast but misses reworded duplicates."],
+       ["Fine-tune a decoder to generate the duplicate","No."]], ans:1,
+ key:["bi-encoder vectors are computed once and compared cheaply","cross-encoder only on a short list","speed of one plus accuracy of the other"]},
+{id:"p6-11", part:6, type:"Explain", concept:"Zero-shot NLI", anchor:"p6-e-classifying-a-pair-of-sentences",
+ q:"How can an NLI model classify text into labels it was never trained on?",
+ key:["turn each label into a hypothesis: 'This text is {label}.'","pair the text (premise) with each hypothesis and run NLI","pick the label with the highest entailment probability"]},
+{id:"p6-12", part:6, type:"Lab", concept:"Training practice", anchor:"p6-f-case-study-your-lab-5-duplicate-questions",
+ q:"In Lab 5, BERT's validation loss rose in epoch 3 (0.3091 → 0.3546) while training loss kept falling. What does that mean, and what protected you?",
+ opts:[["Underfitting; more epochs would fix it","No: training loss is falling fast."],
+       ["Overfitting; keeping the best epoch by validation macro F1 (epoch 2) protected the final model","Yes."],
+       ["A data leak","No evidence of that."],
+       ["The learning rate was zero","No."]], ans:1,
+ key:["training loss down while validation loss up = starting to memorise","checkpoint selection on validation kept epoch 2"]},
+{id:"p6-13", part:6, type:"Lab", concept:"Evaluation", anchor:"p6-f-case-study-your-lab-5-duplicate-questions",
+ q:"Why are the Lab 5 scores probably a little optimistic?",
+ key:["the same 7,000-pair validation set was used to pick the best epoch, to tune the bi-encoder threshold, and to report the score","choosing settings on the data you report on flatters the result","only one random seed, so small gaps (0.008) are not reliable"]},
+{id:"p6-14", part:6, type:"Lab", concept:"Evaluation", anchor:"p6-f-case-study-your-lab-5-duplicate-questions",
+ q:"In Lab 5, why was macro F1 a better headline metric than accuracy?",
+ key:["63% of pairs are not duplicates","a model that always says 'not duplicate' already gets ~63% accuracy","macro F1 averages both classes equally, so ignoring duplicates is punished"]},
+];
+
+// IF5153 mock tests: page logic.
+// Multiple choice is marked here in code. Written reasoning is graded by Claude: either from this page
+// (one request per batch, through the `sample` capability) or later from Claude Code, which reads the
+// saved attempts from the artifact database (`tests/<test>` documents) and writes the grades back.
+(function () {
+  "use strict";
+  const NOTES = "https://claude.ai/artifact/6aojKUk9WKypie4Attg2gx";
+  const TESTS = ["1", "2", "3", "4", "5", "6", "final"];
+  const ROMAN = ["", "I", "II", "III", "IV", "V", "VI"];
+  const LS_KEY = "if5153-mock-tests-v1";
+  const BYID = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
+  const CONF = [["guess", "Guessing"], ["fair", "Fairly sure"], ["certain", "Certain"]];
+
+  let db = null, sample = null;
+  let current = "1";
+  const state = {};
+  const timers = {}, writing = {};
+  let pendingRender = false;
+
+  // ---------- helpers ----------
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const letter = (i) => String.fromCharCode(65 + i);
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const testName = (t) => (t === "final" ? "Final (mixed)" : "Part " + ROMAN[+t]);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  function newAttempt(test, history) {
+    let ids;
+    if (test === "final") {
+      ids = [];
+      for (let p = 1; p <= 6; p++) ids.push(...shuffle(QUESTIONS.filter((q) => q.part === p)).slice(0, 3).map((q) => q.id));
+    } else ids = QUESTIONS.filter((q) => String(q.part) === test).map((q) => q.id);
+    const order = {};
+    ids.forEach((id) => { const q = BYID[id]; if (q.opts) order[id] = shuffle(q.opts.map((_, i) => i)); });
+    return { test, ids, order, answers: {}, history: history || [], startedAt: Date.now(), updatedAt: 0 };
+  }
+  function ans(test, id) { const st = state[test]; return (st.answers[id] = st.answers[id] || { choice: null, conf: null, reason: "" }); }
+
+  // ---------- storage ----------
+  function loadLocal() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    TESTS.forEach((t) => { state[t] = saved[t] && saved[t].ids ? saved[t] : newAttempt(t); });
+  }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: db or memory only */ } }
+  function touch(test, immediate) {
+    state[test].updatedAt = Date.now();
+    saveLocal();
+    if (!db) return;
+    clearTimeout(timers[test]);
+    timers[test] = setTimeout(() => pushDb(test), immediate ? 0 : 1200);
+  }
+  async function pushDb(test) {
+    if (!db) return;
+    if (writing[test]) { writing[test].then(() => pushDb(test)); return; }
+    const body = clone(state[test]);
+    writing[test] = db.doc("tests/" + (test === "final" ? "final" : "part" + test)).set(body)
+      .catch((e) => flash("Could not save to the page (" + (e && e.code) + "). Your answers are still kept in this browser.", true))
+      .finally(() => { writing[test] = null; });
+    return writing[test];
+  }
+  function subscribe() {
+    TESTS.forEach((t) => {
+      db.doc("tests/" + (t === "final" ? "final" : "part" + t)).onSnapshot((snap) => {
+        if (!snap.exists) { if (Object.keys(state[t].answers).length) pushDb(t); return; }
+        const remote = snap.data();
+        if (remote && remote.ids && (remote.updatedAt || 0) > (state[t].updatedAt || 0)) {
+          state[t] = clone(remote);
+          saveLocal();
+          if (t === current) safeRender();
+          renderTabs();
+        }
+      }, () => setStatus());
+    });
+  }
+
+  // ---------- scoring ----------
+  function score(test) {
+    const st = state[test];
+    let mcGot = 0, mcMax = 0, rGot = 0, rMax = 0, pending = 0, queued = 0, submitted = 0;
+    const concepts = {}, cw = [];
+    st.ids.forEach((id) => {
+      const q = BYID[id], a = st.answers[id];
+      if (!q || !a || !a.submitted) return;
+      submitted++;
+      const c = (concepts[q.concept] = concepts[q.concept] || { got: 0, max: 0, anchor: q.anchor });
+      if (q.opts) { mcMax++; c.max++; if (a.mc) { mcGot++; c.got++; } }
+      if (a.grade) { rMax += 2; rGot += a.grade.score; c.max += 2; c.got += a.grade.score; }
+      else if ((a.reason || "").trim()) { pending++; if (a.queued) queued++; }
+      const wrong = (q.opts && !a.mc) || (a.grade && a.grade.score === 0);
+      if (a.conf === "certain" && wrong) cw.push(id);
+    });
+    const max = mcMax + rMax;
+    return { mcGot, mcMax, rGot, rMax, pending, queued, submitted, concepts, cw, pct: max ? Math.round(100 * (mcGot + rGot) / max) : null };
+  }
+
+  // ---------- render ----------
+  function renderTabs() {
+    const el = $("#tabs");
+    el.innerHTML = TESTS.map((t) => {
+      const s = score(t);
+      return `<button role="tab" aria-selected="${t === current}" data-t="${t}">${esc(testName(t))}${s.pct != null ? `<span class="pct">${s.pct}%</span>` : ""}</button>`;
+    }).join("");
+  }
+  function safeRender() {
+    const f = document.activeElement;
+    if (f && f.tagName === "TEXTAREA" && f.closest("#questions")) { pendingRender = true; return; }
+    render();
+  }
+  function render() {
+    pendingRender = false;
+    renderTabs();
+    const st = state[current];
+    const s = score(current);
+    $("#title").textContent = current === "final" ? "Final exam: mixed questions from every Part" : `Part ${ROMAN[+current]} · ${PARTS[+current].split("· ")[1]}`;
+    renderResults(s, st);
+    $("#questions").innerHTML = st.ids.map((id, n) => card(id, n)).join("");
+    st.ids.forEach((id) => { const ta = $(`#r-${id}`); if (ta) ta.value = (st.answers[id] && st.answers[id].reason) || ""; });
+    renderBar(s);
+  }
+  function renderResults(s, st) {
+    const el = $("#results");
+    if (!s.submitted) { el.hidden = true; return; }
+    el.hidden = false;
+    const rows = Object.entries(s.concepts).sort((a, b) => (a[1].got / a[1].max) - (b[1].got / b[1].max)).map(([k, c]) => {
+      const p = c.max ? Math.round(100 * c.got / c.max) : 0;
+      const col = p >= 75 ? "var(--ex)" : p >= 45 ? "var(--an)" : "var(--warn)";
+      return `<div class="crow"><a href="${NOTES}#${c.anchor}" target="_blank" rel="noopener">${esc(k)}</a><div class="bar"><i style="width:${p}%;background:${col}"></i></div><span class="v">${p}%</span></div>`;
+    }).join("");
+    const cw = s.cw.length ? `<div class="cw"><h3>Confident but wrong: fix these first</h3><ul>${s.cw.map((id) => `<li><a href="#q-${id}">${esc(BYID[id].q.slice(0, 90))}${BYID[id].q.length > 90 ? "…" : ""}</a></li>`).join("")}</ul></div>` : "";
+    const hist = st.history && st.history.length ? `<div class="history">Earlier attempts: ${st.history.map((h, i) => `#${i + 1} ${h.pct}%`).join(" · ")}</div>` : "";
+    el.innerHTML = `<h2>Your results so far</h2>
+      <div class="scoreline">
+        <div><div class="lbl">Overall</div><div class="big">${s.pct != null ? s.pct + "%" : "—"}</div></div>
+        <div><div class="lbl">Multiple choice</div><div class="big">${s.mcGot}/${s.mcMax}</div></div>
+        <div><div class="lbl">Reasoning</div><div class="big">${s.rGot}/${s.rMax}</div></div>
+        <div><div class="lbl">Waiting for grading</div><div class="big">${s.pending}</div></div>
+      </div>
+      <div class="concepts">${rows}</div>${cw}${hist}`;
+  }
+  function card(id, n) {
+    const q = BYID[id], st = state[current], a = st.answers[id] || {};
+    const locked = !!a.submitted;
+    const typeCls = "t-" + q.type.split(" ")[0];
+    let opts = "";
+    if (q.opts) {
+      opts = `<div class="opts" role="radiogroup">` + st.order[id].map((oi) => {
+        const chosen = a.choice === oi, right = oi === q.ans;
+        let cls = "opt" + (locked ? " locked" : "");
+        if (locked && right) cls += " right";
+        else if (locked && chosen) cls += " wrong";
+        const why = locked && (chosen || right) ? `<span class="why">${esc(q.opts[oi][1])}</span>` : "";
+        return `<label class="${cls}"><input type="radio" name="o-${id}" value="${oi}" ${chosen ? "checked" : ""} ${locked ? "disabled" : ""}><span>${esc(q.opts[oi][0])}${why}</span></label>`;
+      }).join("") + `</div>`;
+    }
+    const conf = `<div class="conf"><span>How sure are you?</span>` + CONF.map(([v, l]) =>
+      `<label><input type="radio" name="c-${id}" value="${v}" ${a.conf === v ? "checked" : ""}>${l}</label>`).join("") + `</div>`;
+    let stateTxt = "Not submitted yet";
+    if (locked) {
+      if (a.grade) stateTxt = a.grade.by === "claude-code" ? "Graded in Claude Code" : "Graded";
+      else if ((a.reason || "").trim()) stateTxt = a.queued ? "Queued: ask Claude Code to grade it" : "Submitted · reasoning waiting for grading";
+      else stateTxt = q.opts ? "Submitted · no reasoning written" : "Submitted";
+    }
+    let grade = "";
+    if (a.grade) {
+      const g = a.grade, lab = ["Not yet", "Partly there", "Got it"][g.score];
+      grade = `<div class="grade s${g.score}"><div class="gh">Reasoning: ${g.score}/2 · ${lab}</div><p>${esc(g.feedback)}</p>`
+        + (g.misconception ? `<p class="mis"><b>Misconception:</b> ${esc(g.misconception)}</p>` : "")
+        + (g.missing && g.missing.length ? `<p><b>Missing:</b></p><ul>${g.missing.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "")
+        + `</div>`;
+    }
+    const showKeys = locked && (a.grade || (q.opts && !(a.reason || "").trim()));
+    const keys = showKeys ? `<div class="keys"><b>A complete answer mentions:</b><ul>${q.key.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : "";
+    return `<article class="qcard" id="q-${id}">
+      <div class="qhead"><span class="qnum">Q${n + 1}</span><span class="tag ${typeCls}">${esc(q.type)}</span><span class="concept">${esc(q.concept)}${current === "final" ? " · Part " + ROMAN[q.part] : ""}</span></div>
+      <p class="qtext">${esc(q.q)}</p>
+      ${opts}${conf}
+      <div class="rlabel">${q.opts ? "Why? Explain your reasoning in your own words" : "Your answer, in your own words"}</div>
+      <textarea id="r-${id}" data-id="${id}" ${locked ? "readonly" : ""} aria-label="Your reasoning for question ${n + 1}"></textarea>
+      <div class="qstate">${stateTxt}</div>
+      ${grade}${keys}
+      <div class="review">Review: <a href="${NOTES}#${q.anchor}" target="_blank" rel="noopener">this topic in the notes ↗</a></div>
+    </article>`;
+  }
+  function counts() {
+    const st = state[current];
+    let answered = 0, toSubmit = 0, toGrade = 0;
+    st.ids.forEach((id) => {
+      const q = BYID[id], a = st.answers[id];
+      if (!a) return;
+      const has = q.opts ? a.choice != null : (a.reason || "").trim().length > 0;
+      if (has) answered++;
+      if (has && !a.submitted) toSubmit++;
+      if (a.submitted && !a.grade && (a.reason || "").trim()) toGrade++;
+    });
+    return { answered, toSubmit, toGrade, total: st.ids.length };
+  }
+  function renderBar() {
+    const c = counts();
+    $("#count").textContent = `${c.answered}/${c.total} answered · ${c.toSubmit} ready to submit · ${c.toGrade} reasoning waiting for grading`;
+    $("#btn-submit").textContent = `Submit answered (${c.toSubmit})`;
+    $("#btn-submit").disabled = !c.toSubmit;
+    const g = $("#btn-grade");
+    g.hidden = !sample;
+    g.textContent = `Grade reasoning with Claude (${c.toGrade})`;
+    g.disabled = !c.toGrade;
+    $("#btn-queue").hidden = !db;
+    $("#btn-queue").disabled = !c.toGrade;
+    $("#btn-copy").disabled = !c.toGrade;
+  }
+  function setStatus() {
+    $("#st-claude").className = "pill " + (sample ? "on" : "off");
+    $("#st-claude").textContent = sample ? "Claude grading available on this page" : "Claude grading not available here: use Copy for Claude Code";
+    $("#st-save").className = "pill " + (db ? "on" : "off");
+    $("#st-save").textContent = db ? "Answers saved to this page (Claude Code can read them)" : "Answers saved in this browser only";
+  }
+  function flash(text, err) {
+    const m = $("#msg");
+    m.className = "msg " + (err ? "err" : "ok");
+    m.textContent = text;
+  }
+
+  // ---------- actions ----------
+  function submitAnswered() {
+    const st = state[current];
+    let n = 0;
+    st.ids.forEach((id) => {
+      const q = BYID[id], a = st.answers[id];
+      if (!a || a.submitted) return;
+      const has = q.opts ? a.choice != null : (a.reason || "").trim().length > 0;
+      if (!has) return;
+      a.submitted = true;
+      a.submittedAt = Date.now();
+      a.mc = q.opts ? a.choice === q.ans : null;
+      n++;
+    });
+    touch(current, true);
+    render();
+    flash(`Submitted ${n} answer${n === 1 ? "" : "s"}. Multiple choice is marked; written reasoning is locked and waiting for grading.`);
+  }
+  function gradeItems() {
+    const st = state[current];
+    return st.ids.filter((id) => { const a = st.answers[id]; return a && a.submitted && !a.grade && (a.reason || "").trim(); });
+  }
+  function buildPrompt(ids) {
+    const st = state[current];
+    const items = ids.map((id) => {
+      const q = BYID[id], a = st.answers[id];
+      const o = { id, question: q.q, key_points: q.key, student_reasoning: a.reason.trim() };
+      if (q.opts) {
+        o.options = q.opts.map((x, i) => letter(i) + ") " + x[0]);
+        o.correct_option = letter(q.ans);
+        o.student_choice = a.choice == null ? null : letter(a.choice);
+      }
+      if (a.conf) o.student_confidence = a.conf;
+      return o;
+    });
+    return [
+      "You are grading a university student's UNDERSTANDING for the course IF5153 Advanced Natural Language Processing.",
+      "For each item, grade the student's written reasoning (student_reasoning) against the question and its key_points.",
+      "Judge understanding of the concept, not writing style, grammar, spelling or length. Plain, informal wording is fine. Equivalent ideas in other words count as covering a key point; the student does not need every key point word for word.",
+      "Scores: 2 = correct and covers the central idea(s) of the key points; 1 = partly right (the core idea is there but an important point is missing, vague, or slightly wrong); 0 = wrong, off-topic, empty of substance, or contains a real misconception.",
+      "If the student picked a wrong multiple-choice option, use their reasoning to name the misconception behind it. If they picked the right option but the reasoning is wrong, score the reasoning on its own merits.",
+      "feedback: 1-3 short sentences in plain, simple English, addressed to the student as 'you'. Say what was right, then what to fix. missing: short phrases for important key points they did not cover (empty array if none). misconception: one sentence naming a wrong belief they seem to hold, or null.",
+      'Reply with ONLY a JSON array, one object per item, in the same order: [{"id": "...", "score": 0, "feedback": "...", "missing": ["..."], "misconception": null}]',
+      "",
+      "Items:",
+      JSON.stringify(items, null, 1),
+    ].join("\n");
+  }
+  async function gradeWithClaude() {
+    const ids = gradeItems();
+    if (!ids.length || !sample) return;
+    const btn = $("#btn-grade");
+    btn.disabled = true;
+    flash(`Grading ${ids.length} answer${ids.length === 1 ? "" : "s"} in one request… this can take up to a minute.`);
+    try {
+      const res = await sample.json(buildPrompt(ids), { modelTier: "default" });
+      const list = Array.isArray(res) ? res : (res && Array.isArray(res.items) ? res.items : []);
+      let n = 0;
+      list.forEach((r) => {
+        if (!r || !ids.includes(String(r.id))) return;
+        const a = state[current].answers[String(r.id)];
+        const sc = Math.max(0, Math.min(2, Math.round(Number(r.score) || 0)));
+        a.grade = { score: sc, feedback: String(r.feedback || ""), missing: Array.isArray(r.missing) ? r.missing.map(String).slice(0, 6) : [],
+          misconception: r.misconception ? String(r.misconception) : null, by: "page", at: Date.now() };
+        a.queued = false;
+        n++;
+      });
+      touch(current, true);
+      render();
+      flash(n === ids.length ? `Graded ${n} answer${n === 1 ? "" : "s"}.` : `Graded ${n} of ${ids.length}. Press the button again for the rest.`, n < ids.length);
+    } catch (e) {
+      const code = e && e.code;
+      if (code === "not_granted" || code === "sampling_disabled" || code === "not_declared" || code === "capability_disabled" || code === "capability_removed") {
+        sample = null; setStatus(); renderBar();
+        flash("Claude grading isn't allowed on this page right now. Use “Queue for Claude Code” or “Copy for Claude Code” instead.", true);
+      } else if (code === "rate_limited") flash("Too many requests or usage limit reached. Try again a bit later, or queue the answers for Claude Code.", true);
+      else if (code === "invalid_json") flash("The grader's reply couldn't be read. Press the button again to retry.", true);
+      else if (code !== "cancelled") flash("Grading failed (" + (code || "unknown") + "). Your answers are safe; try again.", true);
+      renderBar();
+    }
+  }
+  function queueForClaudeCode() {
+    const ids = gradeItems();
+    ids.forEach((id) => { state[current].answers[id].queued = true; });
+    touch(current, true);
+    render();
+    flash(`Queued ${ids.length} answer${ids.length === 1 ? "" : "s"}. In Claude Code, say: “grade my queued IF5153 mock test answers”. Grades appear here once written.`);
+  }
+  function copyForClaudeCode() {
+    const ids = gradeItems(), st = state[current];
+    const lines = ids.map((id) => {
+      const q = BYID[id], a = st.answers[id];
+      return JSON.stringify({ id, choice: q.opts ? (a.choice == null ? null : letter(a.choice)) : undefined, confidence: a.conf || undefined, reasoning: a.reason.trim() });
+    });
+    const text = `Grade my IF5153 mock test answers (${testName(current)}). Question ids refer to notes/study-notes-src/quiz/questions.js.\n` + lines.join("\n");
+    const done = () => flash(`Copied ${ids.length} answer${ids.length === 1 ? "" : "s"}. Paste them into Claude Code to get them graded.`);
+    const fallback = () => {
+      let box = $("#copybox");
+      if (!box) { box = document.createElement("textarea"); box.id = "copybox"; box.className = "copybox"; box.setAttribute("aria-label", "Answers to copy"); $("#msg").after(box); }
+      box.value = text; box.focus(); box.select();
+      flash("Select-all is done: copy the text below and paste it into Claude Code.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  let confirmNew = false;
+  function newAttemptClick() {
+    const btn = $("#btn-new");
+    if (!confirmNew) { confirmNew = true; btn.textContent = "Click again to confirm"; setTimeout(() => { confirmNew = false; btn.textContent = "Finish & start over"; }, 4000); return; }
+    confirmNew = false;
+    btn.textContent = "Finish & start over";
+    const s = score(current), old = state[current];
+    const history = (old.history || []).concat(s.submitted ? [{ at: Date.now(), pct: s.pct, mc: `${s.mcGot}/${s.mcMax}`, reasoning: `${s.rGot}/${s.rMax}` }] : []);
+    state[current] = newAttempt(current, history);
+    touch(current, true);
+    render();
+    window.scrollTo({ top: 0 });
+    flash("New attempt started. Your previous score is kept under Results.");
+  }
+
+  // ---------- events ----------
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.name && t.name.startsWith("o-")) { ans(current, t.name.slice(2)).choice = Number(t.value); touch(current); renderBar(); }
+    else if (t.name && t.name.startsWith("c-")) { ans(current, t.name.slice(2)).conf = t.value; touch(current); }
+  });
+  document.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.tagName === "TEXTAREA" && t.dataset.id) { const a = ans(current, t.dataset.id); if (!a.submitted) { a.reason = t.value; touch(current); renderBar(); } }
+  });
+  document.addEventListener("focusout", (e) => { if (e.target.tagName === "TEXTAREA" && pendingRender) setTimeout(() => { if (pendingRender) safeRender(); }, 0); });
+  document.addEventListener("click", (e) => {
+    const tab = e.target.closest("#tabs button");
+    if (tab) { current = tab.dataset.t; try { localStorage.setItem(LS_KEY + "-tab", current); } catch (x) { /* ignore */ } $("#msg").textContent = ""; render(); window.scrollTo({ top: 0 }); return; }
+    const id = e.target.id;
+    if (id === "btn-submit") submitAnswered();
+    else if (id === "btn-grade") gradeWithClaude();
+    else if (id === "btn-queue") queueForClaudeCode();
+    else if (id === "btn-copy") copyForClaudeCode();
+    else if (id === "btn-new") newAttemptClick();
+  });
+
+  // ---------- start ----------
+  loadLocal();
+  try { const t = localStorage.getItem(LS_KEY + "-tab"); if (t && TESTS.includes(t)) current = t; } catch (e) { /* ignore */ }
+  render();
+  setStatus();
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("sample").then((s) => { sample = s; setStatus(); renderBar(); }).catch(() => {});
+    window.claude.use("db").then((d) => { db = d; setStatus(); renderBar(); if (db) subscribe(); }).catch(() => {});
+  }
+})();
+
+</script>
+</body>
+</html>
